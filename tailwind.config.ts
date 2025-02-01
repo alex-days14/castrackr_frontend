@@ -12,8 +12,18 @@ const config: Config = {
         background: "var(--background)",
         foreground: "var(--foreground)",
       },
+      backgroundImage: {
+        "auth": "url('/grafico.svg')",
+        "logo": "url('/logo.svg')",
+      },
+      backgroundSize: {
+        "30": "30rem",
+        "10": "10rem"
+      }
     },
   },
-  plugins: [],
+  plugins: [
+    require("@tailwindcss/forms")
+  ],
 };
 export default config;
