@@ -1,6 +1,6 @@
 "use client"
 
-import { Fragment, useState } from 'react';
+import { Fragment } from 'react';
 import { Dialog, DialogPanel, Transition, TransitionChild } from '@headlessui/react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { useRouter } from 'next/navigation';

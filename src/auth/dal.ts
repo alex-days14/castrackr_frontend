@@ -1,5 +1,4 @@
 import "server-only"
-import { cookies } from "next/headers"
 import { redirect } from "next/navigation"
 import { userSchema } from "../schemas"
 import { cache } from "react"

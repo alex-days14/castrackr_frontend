@@ -24,7 +24,7 @@ export default function ValidateTokenForm({ setIsValidToken, token, setToken }: 
         if(isComplete){
             dispatch()
         }
-    }, [isComplete])
+    }, [isComplete, dispatch])
 
     useEffect(() => {
         if(errors.length){
@@ -36,7 +36,7 @@ export default function ValidateTokenForm({ setIsValidToken, token, setToken }: 
             setIsValidToken(true)
             toast.success(success)
         }
-    }, [errors, success])
+    }, [errors, success, setIsValidToken])
 
     const handleChange = (token: string) => {
         setIsComplete(false)

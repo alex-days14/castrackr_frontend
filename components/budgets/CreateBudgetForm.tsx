@@ -28,7 +28,7 @@ export default function CreateBudgetForm() {
                 router.push("/admin");
             }, 100)
         }
-    }, [state]);
+    }, [state, router]);
 
     const errors = state.errors;
 

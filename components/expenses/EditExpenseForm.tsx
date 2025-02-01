@@ -32,7 +32,7 @@ export default function EditExpenseForm({
     fetch(url)
       .then((res) => res.json())
       .then((data) => setExpense(data));
-  }, []);
+  }, [budgetId, expenseId]);
 
   useFormToasts(state, {
     onSuccess: () => {

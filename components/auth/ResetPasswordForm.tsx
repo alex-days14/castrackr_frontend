@@ -1,14 +1,13 @@
 "use client";
 
 import { resetPassword } from "@/actions/reset-password-action";
-import { Dispatch, FormEvent, SetStateAction, useEffect, useRef } from "react";
+import { Dispatch, SetStateAction, useEffect, useRef } from "react";
 import { useFormState } from "react-dom";
 import { toast } from "react-toastify";
 import ErrorMessage from "../ui/ErrorMessage";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ResetPasswordFormData, resetPasswordSchema } from "@/src/schemas";
-import Loading from "../budgets/CreateBudgetLoader";
 import { useRouter } from "next/navigation";
 
 type ResetPasswordFormProps = {
@@ -17,9 +16,7 @@ type ResetPasswordFormProps = {
   setToken: Dispatch<SetStateAction<string>>;
 };
 export default function ResetPasswordForm({
-  setIsValidToken,
   token,
-  setToken,
 }: ResetPasswordFormProps) {
   const ref = useRef<HTMLFormElement>(null);
 
@@ -55,7 +52,7 @@ export default function ResetPasswordForm({
         router.push("/auth/login");
       }, 100);
     }
-  }, [state]);
+  }, [state, reset, router]);
 
   const onSubmit = (data: ResetPasswordFormData) => {
     const formData = new FormData();
@@ -112,7 +109,7 @@ export default function ResetPasswordForm({
           value="Guardar Password"
           className="bg-purple-950 hover:bg-purple-800 w-full p-3 rounded-lg text-white font-black  text-xl cursor-pointer block"
         />
-        <Loading />
+        {/* <Loading /> */}
       </form>
     </>
   );

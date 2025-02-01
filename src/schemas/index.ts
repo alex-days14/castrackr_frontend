@@ -123,7 +123,7 @@ export type ErrorResponse = z.infer<typeof errorResponseSchema>
 export const tokenSchema = z.string({ message: "Token inválido" }).length(6, "Token inválido")
 export const idSchema = z.number().int()
 
-export type ActionStateType<T = {}> = {
+export type ActionStateType<T = object> = {
     fields?: {
         [k in keyof T]?: string[]
     }

@@ -1,6 +1,5 @@
 import { verifySession } from "@/src/auth/dal";
 import getToken from "@/src/auth/token";
-import { notFound } from "next/navigation";
 
 
 export async function GET(req: Request, { params }: {params: { budgetId: string, expenseId: string }} ) {

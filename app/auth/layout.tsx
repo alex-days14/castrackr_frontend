@@ -1,6 +1,5 @@
 import Logo from "@/components/ui/Logo";
 import ToastNotification from "@/components/ui/ToastNotification";
-import { isAlreadyAuth } from "@/src/auth/dal";
 import React from "react";
 
 export default async function layout({ children }: { children: React.ReactNode }) {

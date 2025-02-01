@@ -1,11 +1,10 @@
 import { useParams, useSearchParams } from "next/navigation";
 import { DialogTitle } from "@headlessui/react";
 import { useEffect, useState } from "react";
-import { ErrorResponse, Expense, ExpenseFormData } from "@/src/schemas";
-import { useFormState } from "react-dom";
+import { ExpenseFormData } from "@/src/schemas";
 import deleteExpense from "@/actions/delete-expense-action";
 import {
-  /* useFormToasts, */ useFormWithToasts,
+/* useFormToasts, */ useFormWithToasts,
 } from "@/hooks/useFormWithToasts";
 import ErrorMessage from "../ui/ErrorMessage";
 
@@ -24,20 +23,20 @@ export default function DeleteExpenseForm({ closeModal }: DeleteExpenseForm) {
     if (!Number.isInteger(budgetId) || !Number.isInteger(expenseId)) {
       closeModal();
     }
-  }, []);
+  }, [budgetId, closeModal, expenseId]);
 
   useEffect(() => {
     const url = `${process.env.NEXT_PUBLIC_API_URL}/admin/api/budgets/${budgetId}/expenses/${expenseId}`;
     fetch(url)
       .then((res) => res.json())
       .then((data) => setExpense(data));
-  }, []);
+  }, [budgetId, expenseId]);
 
   useEffect(() => {
     if (expense && !expense?.amount && !expense?.name) {
       closeModal();
     }
-  }, [expense]);
+  }, [expense, closeModal]);
 
   const deleteExpenseWithIds = deleteExpense.bind(null, {
     budgetId,

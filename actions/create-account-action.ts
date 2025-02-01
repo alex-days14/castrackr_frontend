@@ -7,7 +7,7 @@ type Errors = {
     [k in Register]?: string
 }
 type ActionStateType = {
-    errors: Errors,
+    errors: object,
     success: string,
     error: string
 }

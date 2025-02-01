@@ -32,7 +32,7 @@ export default function EditBudgetForm({ budget }: EditBudgetFormProps) {
                 router.push("/admin");
             }, 1)
         }
-    }, [state]);
+    }, [state, router]);
 
     const errors = state.errors;
 
